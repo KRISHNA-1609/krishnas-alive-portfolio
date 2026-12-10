@@ -18,7 +18,7 @@ Deno.serve(async (req) => {
     if (!res.ok) throw new Error(`Codolio ${res.status}`);
     const html = await res.text();
 
-    const totalSolved = pick(html, "totalQuestionsSolved") ?? 424;
+    const totalSolved = pick(html, "totalQuestionsSolved");
     const activeDays = pick(html, "totalActiveDays") ?? 0;
     const contests = pick(html, "totalContests") ?? 0;
 
@@ -34,11 +34,8 @@ Deno.serve(async (req) => {
     });
   } catch (e) {
     console.error("codolio-stats error:", e);
-    return new Response(JSON.stringify({
-      totalSolved: 424, activeDays: 0, contests: 0,
-      error: e instanceof Error ? e.message : "Unknown",
-    }), {
-      status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    return new Response(JSON.stringify({ error: "Could not load Codolio statistics." }), {
+      status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
 });

@@ -1,4 +1,4 @@
-import { Github, Linkedin, ExternalLink as ExternalLinkIcon, Heart } from "lucide-react";
+import { Github, Linkedin, Heart } from "lucide-react";
 import ExternalLink from "@/components/ExternalLink";
 
 const Footer = () => {
@@ -16,7 +16,7 @@ const Footer = () => {
 
           {/* Nav */}
           <div className="flex flex-wrap justify-center gap-6">
-            {["Home", "Skills", "Projects", "About", "Blogs", "Contact"].map((link) => (
+            {["Home", "Skills", "Projects", "About", "Experience", "Contact"].map((link) => (
               <a
                 key={link}
                 href={`#${link.toLowerCase()}`}
@@ -32,11 +32,8 @@ const Footer = () => {
             <ExternalLink href="https://github.com/KRISHNA-1609" className="p-2.5 rounded-lg bg-secondary hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
               <Github size={16} />
             </ExternalLink>
-            <ExternalLink href="https://www.linkedin.com/in/krishna-shonka-903a67358/?skipRedirect=true" className="p-2.5 rounded-lg bg-secondary hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
+            <ExternalLink href="https://www.linkedin.com/in/krishna-shonka-903a67358/" className="p-2.5 rounded-lg bg-secondary hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
               <Linkedin size={16} />
-            </ExternalLink>
-            <ExternalLink href="https://codolio.com/profile/Krishna_1609" className="p-2.5 rounded-lg bg-secondary hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
-              <ExternalLinkIcon size={16} />
             </ExternalLink>
           </div>
         </div>

@@ -3,15 +3,7 @@ import { motion } from "framer-motion";
 import { Github, Star, GitFork, Activity, RefreshCw, Radio } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import Spotlight from "@/components/Spotlight";
-
-type Data = {
-  user: { followers: number; following: number; public_repos: number; avatar: string; name: string };
-  stats: { totalStars: number; totalForks: number; totalRepos: number };
-  languages: { name: string; count: number }[];
-  topRepos: { name: string; description: string; stars: number; forks: number; language: string; url: string; updated: string }[];
-  recentActivity: { type: string; repo: string; created: string }[];
-  fetchedAt: string;
-};
+import { fetchPublicGitHubPulse, type GitHubPulse } from "@/lib/github";
 
 const langColor: Record<string, string> = {
   JavaScript: "bg-yellow-400", TypeScript: "bg-blue-400", Python: "bg-emerald-400",
@@ -28,14 +20,35 @@ const timeAgo = (d: string) => {
 };
 
 const LiveGitHub = () => {
-  const [data, setData] = useState<Data | null>(null);
+  const [data, setData] = useState<GitHubPulse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [source, setSource] = useState<"backend" | "public-api" | null>(null);
 
   const load = async () => {
     setLoading(true);
-    const { data: res, error } = await supabase.functions.invoke("github-stats");
-    if (!error && res) setData(res);
-    setLoading(false);
+    setErrorMessage("");
+    try {
+      if (supabase) {
+        try {
+          const { data: res, error } = await supabase.functions.invoke<GitHubPulse>("github-stats");
+          if (!error && res) {
+            setData(res);
+            setSource("backend");
+            return;
+          }
+        } catch {
+          // Public GitHub data can be loaded without the configured portfolio backend.
+        }
+      }
+
+      setData(await fetchPublicGitHubPulse());
+      setSource("public-api");
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : "Could not load public GitHub data.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => { load(); }, []);
@@ -49,14 +62,29 @@ const LiveGitHub = () => {
             <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4 flex items-center gap-3">
               Live GitHub Pulse
               <span className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <Radio size={12} className="animate-pulse" /> LIVE
+                <Radio size={12} /> PUBLIC API
               </span>
             </h2>
             <p className="text-muted-foreground max-w-lg">
-              Auto-fetched from the GitHub API every load — no manual edits, real-time activity.
+              Public repository and activity data fetched from GitHub when this page loads.
             </p>
+            {source && (
+              <p className="mt-2 text-xs text-muted-foreground" role="status">
+                Data source: {source === "backend" ? "secured server function" : "GitHub public API"}
+              </p>
+            )}
+            {errorMessage && data && (
+              <p className="mt-2 text-xs text-destructive" role="alert">
+                Refresh failed: {errorMessage}. Showing the last loaded data.
+              </p>
+            )}
           </div>
-          <button onClick={load} className="flex items-center gap-2 text-xs font-mono px-4 py-2 rounded-lg bg-secondary hover:bg-primary/10 hover:text-primary transition-colors">
+          <button
+            type="button"
+            onClick={load}
+            disabled={loading}
+            className="flex items-center gap-2 text-xs font-mono px-4 py-2 rounded-lg bg-secondary hover:bg-primary/10 hover:text-primary transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+          >
             <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Refresh
           </button>
         </motion.div>
@@ -64,6 +92,17 @@ const LiveGitHub = () => {
         {loading && !data ? (
           <div className="grid md:grid-cols-3 gap-4">
             {[1, 2, 3].map(i => <div key={i} className="h-32 glass-card rounded-2xl animate-pulse" />)}
+          </div>
+        ) : !data && errorMessage ? (
+          <div className="rounded-2xl border border-border bg-card/60 p-8 text-center">
+            <p className="text-sm text-muted-foreground" role="alert">{errorMessage}</p>
+            <button
+              type="button"
+              onClick={load}
+              className="mt-4 rounded-lg bg-secondary px-4 py-2 text-sm font-medium transition-colors hover:bg-primary/10 hover:text-primary"
+            >
+              Try again
+            </button>
           </div>
         ) : data ? (
           <div className="grid lg:grid-cols-3 gap-4">
@@ -149,7 +188,7 @@ const LiveGitHub = () => {
             </div>
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">Could not load live data.</p>
+          <p className="text-sm text-muted-foreground" role="alert">{errorMessage || "Could not load public GitHub data."}</p>
         )}
       </div>
     </section>

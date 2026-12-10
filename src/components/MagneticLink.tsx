@@ -1,8 +1,7 @@
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useRef, ReactNode, AnchorHTMLAttributes } from "react";
+import { motion, useMotionValue, useSpring, type HTMLMotionProps } from "framer-motion";
+import { useRef } from "react";
 
-interface Props extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  children: ReactNode;
+interface Props extends HTMLMotionProps<"a"> {
   strength?: number;
 }
 
@@ -28,7 +27,7 @@ const MagneticLink = ({ children, strength = 0.4, className, ...rest }: Props) =
       onMouseLeave={reset}
       style={{ x: sx, y: sy }}
       className={className}
-      {...(rest as any)}
+      {...rest}
     >
       {children}
     </motion.a>

@@ -1,54 +1,36 @@
 import { motion } from "framer-motion";
-import { Github, ExternalLink as ExternalLinkIcon, Folder, Star } from "lucide-react";
-import TiltCard from "@/components/TiltCard";
-import Spotlight from "@/components/Spotlight";
+import { Brain, Github, ShieldCheck } from "lucide-react";
 import ExternalLink from "@/components/ExternalLink";
 
 const projects = [
   {
-    title: "FoodBridge",
-    description: "Full-stack web application connecting food donors with receivers to reduce food waste. Features real-time notifications, location-based matching, and a responsive dashboard for managing donations.",
-    tags: ["React", "Node.js", "Express.js", "CSS", "MongoDB"],
-    github: "https://github.com/KRISHNA-1609/foodbridge-frontend",
-    githubBackend: "https://github.com/KRISHNA-1609/foodbridge-backend",
-    level: "Advanced",
-    featured: true,
+    title: "NeuroX",
+    subtitle: "AI-Based Brain Tumor Detection",
+    description:
+      "Analyzes brain MRI scans for tumor classification, segmentation, and severity analysis. Grad-CAM visualizations explain classification predictions.",
+    tags: ["PyTorch", "FastAPI", "Next.js", "Grad-CAM"],
+    github: "https://github.com/KRISHNA-1609/NeuroX-Brain-tumor-detection",
+    demo: "https://neuro-x-brain-tumor-detection.vercel.app/",
+    icon: Brain,
+    category: "AI / ML · Medical Imaging",
+    metrics: [
+      { label: "Classification accuracy", value: "95.68%" },
+      { label: "Segmentation Dice score", value: "0.956" },
+    ],
+    features: [],
   },
   {
-    title: "FraudGuard Detection AI",
-    description: "AI-powered fraud detection and bot prevention system with real-time monitoring dashboard. Uses machine learning to identify suspicious activities and protect systems from automated threats.",
-    tags: ["Node.js", "Express", "MongoDB", "AI", "Security"],
+    title: "FraudGuard",
+    subtitle: "Real-Time Transaction Fraud Detection",
+    description:
+      "Full-stack fraud detection and bot prevention platform with a real-time dashboard for transaction and risk monitoring. Its REST API uses MongoDB to store transactions, bot logs, and alerts.",
+    tags: ["JavaScript", "Node.js", "Express.js", "MongoDB"],
     github: "https://github.com/KRISHNA-1609/FraudGuard-Detection-Ai",
-    level: "Advanced",
-    featured: true,
-  },
-  {
-    title: "Pizza Bill Generator",
-    description: "Pizza Billing System built with Core Java demonstrating Object-Oriented Programming concepts — inheritance, polymorphism, encapsulation — through a real-world billing application.",
-    tags: ["Java", "OOP", "Core Java"],
-    github: "https://github.com/KRISHNA-1609/Pizza-Bill-generator",
-    level: "Intermediate",
-  },
-  {
-    title: "Tic-Tac-Toe Game",
-    description: "Interactive two-player Tic-Tac-Toe game with a clean, responsive UI, win detection logic, and smooth animations built with vanilla web technologies.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/KRISHNA-1609/Tic-Tac-Toe-game",
-    level: "Beginner",
-  },
-  {
-    title: "Toss Games",
-    description: "A fun interactive toss-based game application built as a beginner project to practice HTML, CSS, and JavaScript fundamentals with DOM manipulation.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/KRISHNA-1609/Toss-Games",
-    level: "Beginner",
-  },
-  {
-    title: "DSA Problem Solutions",
-    description: "Extensive collection of 30+ algorithm solutions including Binary Search, Linked Lists, Arrays, Pascal's Triangle, Container with Most Water, and more — all solved on LeetCode.",
-    tags: ["Java", "Algorithms", "DSA", "LeetCode"],
-    github: "https://github.com/KRISHNA-1609",
-    level: "Advanced",
+    demo: null,
+    icon: ShieldCheck,
+    category: "Cybersecurity · Fraud & Bot Detection",
+    metrics: [],
+    features: ["Fraud-risk analysis and risk levels", "Automated bot detection", "Instant security alerts", "Admin-controlled thresholds"],
   },
 ];
 
@@ -66,13 +48,12 @@ const ProjectsSection = () => {
           <span className="text-primary font-mono text-sm mb-2 block">{'<projects>'}</span>
           <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">Featured Projects</h2>
           <p className="text-muted-foreground max-w-lg">
-            An interactive showcase of my projects — from AI-powered security to full-stack web apps.
+            Two applied projects combining AI, medical imaging, transaction monitoring, and security.
           </p>
         </motion.div>
 
-        {/* Featured projects - larger cards */}
-        <div className="grid md:grid-cols-2 gap-6 mb-6">
-          {projects.filter(p => p.featured).map((project, i) => (
+        <div className="grid gap-6 lg:grid-cols-2">
+          {projects.map((project, i) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 40 }}
@@ -80,75 +61,77 @@ const ProjectsSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              <TiltCard className="group glass-card rounded-2xl p-8 gradient-border relative overflow-hidden h-full">
-                <Spotlight />
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                <div className="relative z-10" style={{ transform: "translateZ(40px)" }}>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="flex items-center gap-2">
-                      <Star size={14} className="text-primary fill-primary" />
-                      <span className="text-xs font-mono text-primary">Featured • {project.level}</span>
+              <article
+                aria-labelledby={`project-${project.title.toLowerCase()}`}
+                className="group glass-card rounded-2xl p-7 md:p-8 gradient-border relative h-full overflow-hidden"
+              >
+                <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/5 blur-3xl transition-opacity group-hover:bg-primary/10" />
+                <div className="relative z-10 flex h-full flex-col">
+                  <div className="mb-6 flex items-start justify-between gap-4">
+                    <div className="flex items-start gap-3">
+                      <div className="rounded-xl border border-primary/20 bg-primary/10 p-3 text-primary">
+                        <project.icon size={22} aria-hidden="true" />
+                      </div>
+                      <div>
+                        <p className="mb-1 text-xs font-mono text-primary">{project.category}</p>
+                        <h3 id={`project-${project.title.toLowerCase()}`} className="font-heading text-2xl font-bold">{project.title}</h3>
+                        <p className="text-sm text-muted-foreground">{project.subtitle}</p>
+                      </div>
                     </div>
-                    <div className="flex gap-2">
-                      <ExternalLink href={project.github} className="p-2 rounded-lg bg-secondary/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all">
-                        <Github size={16} />
-                      </ExternalLink>
-                    </div>
+                    <ExternalLink
+                      href={project.github}
+                      aria-label={`View ${project.title} source on GitHub`}
+                      className="shrink-0 rounded-lg bg-secondary/70 p-2.5 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                    >
+                      <Github size={18} aria-hidden="true" />
+                    </ExternalLink>
                   </div>
 
-                  <h3 className="text-2xl font-heading font-bold mb-3 group-hover:text-gradient transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+                  {project.demo && (
+                    <ExternalLink
+                      href={project.demo}
+                      className="mb-5 inline-flex w-fit items-center gap-2 rounded-lg border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/20"
+                    >
+                      Open live project
+                      <span aria-hidden="true">↗</span>
+                    </ExternalLink>
+                  )}
+
+                  <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
                     {project.description}
                   </p>
 
-                  <div className="flex flex-wrap gap-2">
+                  {project.metrics.length > 0 && (
+                    <dl className="mb-6 grid grid-cols-2 gap-3">
+                      {project.metrics.map((metric) => (
+                        <div key={metric.label} className="rounded-xl border border-border/70 bg-background/40 p-4">
+                          <dt className="text-xs text-muted-foreground">{metric.label}</dt>
+                          <dd className="mt-1 font-heading text-xl font-bold text-primary">{metric.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+
+                  {project.features.length > 0 && (
+                    <ul className="mb-6 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+                      {project.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div className="mt-auto flex flex-wrap gap-2 border-t border-border/60 pt-5">
                     {project.tags.map((tag) => (
-                      <span key={tag} className="text-xs px-3 py-1 rounded-full bg-primary/10 text-primary font-mono border border-primary/20">
+                      <span key={tag} className="rounded-full border border-primary/15 bg-primary/5 px-3 py-1 text-xs font-mono text-primary">
                         {tag}
                       </span>
                     ))}
                   </div>
                 </div>
-              </TiltCard>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Other projects - grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {projects.filter(p => !p.featured).map((project, i) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              whileHover={{ y: -6 }}
-              className="group relative glass-card rounded-xl p-5 gradient-border transition-all overflow-hidden"
-            >
-              <Spotlight />
-              <div className="flex items-center justify-between mb-3">
-                <Folder size={20} className="text-primary" />
-                <ExternalLink href={project.github} className="text-muted-foreground hover:text-primary transition-colors">
-                  <Github size={16} />
-                </ExternalLink>
-              </div>
-              <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
-                {project.title}
-              </h3>
-              <p className="text-xs text-muted-foreground mb-4 leading-relaxed line-clamp-3">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {project.tags.slice(0, 3).map((tag) => (
-                  <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground font-mono">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              </article>
             </motion.div>
           ))}
         </div>

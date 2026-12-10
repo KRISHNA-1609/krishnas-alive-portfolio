@@ -1,27 +1,23 @@
 import { motion } from "framer-motion";
 import { Github, Linkedin, ExternalLink } from "lucide-react";
 import { useEffect, useState } from "react";
-import backPic from "@/assets/krishna_hero_cinematic.png";
+import backPic from "@/assets/krishna_hero_cinematic.webp";
 import useTypewriter from "@/hooks/useTypewriter";
 import useScramble from "@/hooks/useScramble";
 import MagneticLink from "@/components/MagneticLink";
 
 const roles = [
-  "Web Developer",
-  "Dynamic Programmer",
-  "Cyber Security Enthusiast",
-  "AI & ML Explorer",
-  "Deep Learning Practitioner",
-  "Problem Solver",
+  "Cybersecurity Student",
+  "AI / ML Builder",
+  "Full-Stack Developer",
+  "Security Learner",
 ];
 
 const marqueeItems = [
-  "Krishna Shonka", "✦", "Web Developer", "✦", "React.js", "✦",
-  "Node.js", "✦", "Java", "✦", "Cyber Security", "✦",
-  "AI & ML", "✦", "Deep Learning", "✦", "TensorFlow", "✦",
-  "DSA", "✦", "MERN Stack", "✦", "LeetCode", "✦",
-  "MongoDB", "✦", "TypeScript", "✦", "GitHub", "✦",
-  "PyTorch", "✦", "Problem Solver", "✦", "FraudGuard AI", "✦",
+  "Krishna Shonka", "✦", "Cybersecurity", "✦", "Python", "✦",
+  "AI / ML", "✦", "PyTorch", "✦", "Threat Detection", "✦",
+  "NeuroX", "✦", "FraudGuard", "✦", "Computer Vision", "✦",
+  "Node.js", "✦", "CTFs", "✦", "TryHackMe", "✦",
 ];
 
 const HeroSection = () => {
@@ -77,38 +73,42 @@ const HeroSection = () => {
             transition={{ delay: 0.8 }}
             className="text-primary font-mono text-sm mb-3"
           >
-            I'm KRISHNA
+            Computer Science Engineering · Cybersecurity
           </motion.p>
 
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold mb-2 tracking-tight">
-            <span className="text-foreground">Web</span>{" "}
-            <span className="text-foreground">Developer</span>
+            <span className="text-foreground">Building at the</span>{" "}
+            <span className="text-foreground">intersection</span>
           </h1>
-          <h2 className="text-2xl md:text-4xl lg:text-5xl font-heading font-bold mb-4 h-14">
+          <h2 className="text-2xl md:text-4xl lg:text-5xl font-heading font-bold mb-4 min-h-14">
             <span className="text-gradient">{typedText}</span>
             <span className="text-primary animate-pulse">|</span>
           </h2>
 
           <p className="text-muted-foreground text-xs md:text-sm mb-4 max-w-md">
-            Web-Developer | AI & ML Enthusiast | Deep Learning | Cyber Security | DSA
+            B.Tech student at Ramdeobaba University, exploring AI/ML and cybersecurity.
           </p>
 
           <p className="text-muted-foreground/70 text-xs md:text-sm italic max-w-lg mb-8 leading-relaxed">
-            "Passionate about building robust web applications, exploring AI & deep learning,
-            solving complex algorithmic problems, and securing the digital landscape."
+            "I build hands-on projects across machine learning, deep learning, and security."
           </p>
 
           {/* Social links */}
           <div className="flex items-center gap-4">
-            <MagneticLink href="https://github.com/KRISHNA-1609" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg bg-secondary/80 hover:bg-primary hover:text-primary-foreground text-muted-foreground transition-colors duration-300 inline-flex">
+            <MagneticLink aria-label="GitHub profile" href="https://github.com/KRISHNA-1609" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg bg-secondary/80 hover:bg-primary hover:text-primary-foreground text-muted-foreground transition-colors duration-300 inline-flex">
               <Github size={20} />
             </MagneticLink>
-            <MagneticLink href="https://www.linkedin.com/in/krishna-shonka-903a67358/?skipRedirect=true" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg bg-secondary/80 hover:bg-primary hover:text-primary-foreground text-muted-foreground transition-colors duration-300 inline-flex">
+            <MagneticLink aria-label="LinkedIn profile" href="https://www.linkedin.com/in/krishna-shonka-903a67358/" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg bg-secondary/80 hover:bg-primary hover:text-primary-foreground text-muted-foreground transition-colors duration-300 inline-flex">
               <Linkedin size={20} />
             </MagneticLink>
-            <MagneticLink href="https://codolio.com/profile/Krishna_1609" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg bg-secondary/80 hover:bg-primary hover:text-primary-foreground text-muted-foreground transition-colors duration-300 inline-flex">
-              <ExternalLink size={20} />
-            </MagneticLink>
+            <a
+              href="/Krishna-Shonka-Resume.pdf"
+              download
+              className="ml-1 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/85"
+            >
+              Download resume
+              <ExternalLink size={16} aria-hidden="true" />
+            </a>
           </div>
         </motion.div>
       </div>

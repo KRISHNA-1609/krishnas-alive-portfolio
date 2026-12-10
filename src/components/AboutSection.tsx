@@ -1,28 +1,21 @@
 import { motion } from "framer-motion";
 import krishnaImg from "@/assets/krishna.jpeg";
-import { MapPin, Calendar, GraduationCap, Briefcase, Brain, Cpu } from "lucide-react";
+import { MapPin, GraduationCap, School } from "lucide-react";
 import ExternalLink from "@/components/ExternalLink";
 
-const timeline = [
+const education = [
   {
     icon: GraduationCap,
-    title: "B.Tech in Computer Science",
-    subtitle: "Currently Pursuing",
-    description: "Focusing on Data Structures, Algorithms, Web Development, AI/ML, and Cyber Security.",
+    title: "Ramdeobaba University, Nagpur",
+    subtitle: "B.Tech, Computer Science Engineering (Cyber Security) · Aug 2024 – May 2028",
+    description: "Third-year student · CGPA: 8.7/10",
     current: true,
   },
   {
-    icon: Brain,
-    title: "AI & ML Explorer",
-    subtitle: "Self-Learning & Experimenting",
-    description: "Building neural networks, training models with TensorFlow & PyTorch, and exploring deep learning for real-world problems like fraud detection.",
-    current: false,
-  },
-  {
-    icon: Briefcase,
-    title: "Full-Stack Developer",
-    subtitle: "Self-Taught & Building",
-    description: "Built FoodBridge, FraudGuard AI, and 30+ projects across MERN stack, Java, and AI integration.",
+    icon: School,
+    title: "MHAC School, Jammu",
+    subtitle: "Class XII · Apr 2022 – Mar 2024",
+    description: "Class XII: 75.4% · Class X: 73.4%",
     current: false,
   },
 ];
@@ -42,14 +35,14 @@ const AboutSection = () => {
           <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">About Me</h2>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+        <div className="grid min-w-0 grid-cols-1 items-start gap-16 lg:grid-cols-2">
           {/* 3D-style image */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="flex justify-center lg:sticky lg:top-24"
+            className="flex min-w-0 justify-center lg:sticky lg:top-24"
           >
             <motion.div
               whileHover={{ rotateY: 15, rotateX: -8, scale: 1.02 }}
@@ -78,62 +71,51 @@ const AboutSection = () => {
 
           {/* About content */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
+            className="min-w-0"
           >
             <div className="flex items-center gap-3 mb-6 text-sm text-muted-foreground">
               <MapPin size={14} className="text-primary" />
-              <span>India</span>
-              <span className="text-border">•</span>
-              <Calendar size={14} className="text-primary" />
-              <span>Active since 2025</span>
+              <span>Jammu, J&K, India</span>
             </div>
 
             <div className="space-y-4 text-muted-foreground text-sm leading-relaxed mb-8">
               <p>
-                I'm <span className="text-foreground font-semibold">Krishna Shonka</span>, a passionate web developer,
-                AI & ML enthusiast, and dynamic programmer with a deep interest in cyber security.
-                I specialize in building full-stack web applications using the MERN stack, training
-                neural networks, and solving complex algorithmic problems.
+                I’m <span className="text-foreground font-semibold">Krishna Shonka</span>, a third-year Computer Science Engineering
+                (Cyber Security) student at Ramdeobaba University, Nagpur. I’m interested in the intersection of cybersecurity
+                and artificial intelligence.
               </p>
               <p>
-                With expertise in <span className="text-primary">Java, JavaScript, React, Node.js, TensorFlow, and PyTorch</span>,
-                I focus on creating clean, efficient, and intelligent solutions. I've built AI-powered
-                fraud detection systems using deep learning, food donation platforms, and solved hundreds
-                of DSA problems on LeetCode.
+                My current learning spans <span className="text-primary">machine learning, deep learning, RAG, and large language models</span>,
+                alongside ethical hacking, penetration testing, and threat detection. I strengthen those foundations through CTF
+                challenges and TryHackMe labs, then apply them in practical projects.
               </p>
               <p>
-                My journey into <span className="text-accent">Artificial Intelligence</span> started with curiosity
-                about how machines learn — now I'm building models that can detect anomalies, classify data,
-                and make predictions. When I'm not coding, I'm exploring cybersecurity concepts — network security,
-                bot prevention, and building tools that make the web a safer place.
-              </p>
-              <p>
-                I believe in <span className="text-primary">continuous learning</span> — whether it's a new framework,
-                a neural network architecture, or a security vulnerability. Always exploring, always building.
+                I’m looking to apply AI and machine learning to real security challenges while continuing to build secure,
+                useful software through hands-on problem solving.
               </p>
             </div>
 
-            {/* Timeline */}
             <div className="space-y-6 mb-8">
-              <h3 className="text-sm font-mono text-primary">// Journey</h3>
-              {timeline.map((item, i) => (
+              <h3 className="text-sm font-mono text-primary">// Education</h3>
+              {education.map((item, i) => (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, x: 20 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.15 }}
                   className="flex gap-4"
                 >
-                  <div className={`mt-1 p-2 rounded-lg shrink-0 ${item.current ? 'bg-primary/20 text-primary' : 'bg-secondary text-muted-foreground'}`}>
+                  <div className={`mt-1 p-2 rounded-lg shrink-0 ${item.current ? "bg-primary/20 text-primary" : "bg-secondary text-muted-foreground"}`}>
                     <item.icon size={16} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-semibold text-foreground">{item.title}</p>
-                    <p className="text-xs text-primary font-mono">{item.subtitle}</p>
+                    <p className="text-xs text-primary">{item.subtitle}</p>
                     <p className="text-xs text-muted-foreground mt-1">{item.description}</p>
                   </div>
                 </motion.div>
@@ -144,8 +126,7 @@ const AboutSection = () => {
             <div className="flex flex-wrap gap-3">
               {[
                 { label: "GitHub", href: "https://github.com/KRISHNA-1609" },
-                { label: "LinkedIn", href: "https://www.linkedin.com/in/krishna-shonka-903a67358/?skipRedirect=true" },
-                { label: "Codolio", href: "https://codolio.com/profile/Krishna_1609" },
+                { label: "LinkedIn", href: "https://www.linkedin.com/in/krishna-shonka-903a67358/" },
               ].map((link) => (
                 <ExternalLink
                   key={link.label}

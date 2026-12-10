@@ -7,9 +7,7 @@ const SRC = join(process.cwd(), "src");
 // Canonical social URLs that must appear consistently across the app.
 const EXPECTED = {
   github: "https://github.com/KRISHNA-1609",
-  linkedin: "https://www.linkedin.com/in/krishna-shonka-903a67358/?skipRedirect=true",
-  codolio: "https://codolio.com/profile/Krishna_1609",
-  instagram: "https://www.instagram.com/krishnaaa_1609?igsh=bmlqdXZ6cXZvaDYz",
+  linkedin: "https://www.linkedin.com/in/krishna-shonka-903a67358/",
 };
 
 function walk(dir: string, files: string[] = []): string[] {
@@ -34,7 +32,6 @@ describe("social/profile URLs", () => {
     for (const { path, text } of SOURCES) {
       for (const url of text.match(URL_RE) ?? []) {
         try {
-          // eslint-disable-next-line no-new
           new URL(url);
         } catch (e) {
           bad.push({ file: path, url, reason: (e as Error).message });

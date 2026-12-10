@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Sparkles, Brain, ArrowRight, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase, supabaseConfigError } from "@/integrations/supabase/client";
 import Spotlight from "@/components/Spotlight";
 
 type Insights = {
@@ -19,15 +19,15 @@ const AIInsights = () => {
   const load = async () => {
     setLoading(true); setError(null);
     try {
-      const { data: gh } = await supabase.functions.invoke("github-stats");
-      const { data, error: err } = await supabase.functions.invoke("ai-insights", {
-        body: { stats: gh },
-      });
+      if (!supabase) {
+        throw new Error(supabaseConfigError || "AI insights are not configured.");
+      }
+      const { data, error: err } = await supabase.functions.invoke("ai-insights", { body: {} });
       if (err) throw err;
-      if (data?.insights) setInsights(data.insights);
-      else setError(data?.error || "Failed to generate insights");
-    } catch (e: any) {
-      setError(e.message || "Failed");
+      if (isInsights(data?.insights)) setInsights(data.insights);
+      else setError(data?.error || "The insights service returned an invalid response.");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to generate insights.");
     } finally {
       setLoading(false);
     }
@@ -45,7 +45,7 @@ const AIInsights = () => {
             AI-Generated Insights
           </h2>
           <p className="text-muted-foreground max-w-lg">
-            Powered by Gemini — analyzes my live GitHub activity in real-time to surface focus areas and momentum.
+            Generated from public GitHub repository data to summarize current technical themes.
           </p>
         </motion.div>
 
@@ -63,7 +63,16 @@ const AIInsights = () => {
               <span className="font-mono text-sm">AI is analyzing portfolio...</span>
             </div>
           ) : error ? (
-            <p className="text-sm text-muted-foreground py-8 text-center">{error}</p>
+            <div className="py-8 text-center">
+              <p className="text-sm text-muted-foreground" role="alert">{error}</p>
+              <button
+                type="button"
+                onClick={load}
+                className="mt-4 rounded-lg bg-secondary px-4 py-2 text-sm font-medium transition-colors hover:bg-primary/10 hover:text-primary"
+              >
+                Try again
+              </button>
+            </div>
           ) : insights ? (
             <div className="relative space-y-8">
               <div className="flex items-start gap-3">
@@ -104,5 +113,27 @@ const AIInsights = () => {
     </section>
   );
 };
+
+function isInsights(value: unknown): value is Insights {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Record<string, unknown>;
+  return typeof candidate.headline === "string" &&
+    candidate.headline.length <= 240 &&
+    Array.isArray(candidate.focus) &&
+    candidate.focus.length > 0 &&
+    candidate.focus.length <= 3 &&
+    candidate.focus.every((focus) =>
+      !!focus &&
+      typeof focus === "object" &&
+      typeof (focus as Record<string, unknown>).area === "string" &&
+      ((focus as Record<string, unknown>).area as string).length <= 80 &&
+      typeof (focus as Record<string, unknown>).reason === "string" &&
+      ((focus as Record<string, unknown>).reason as string).length <= 280
+    ) &&
+    typeof candidate.nextMove === "string" &&
+    candidate.nextMove.length <= 240 &&
+    typeof candidate.vibe === "string" &&
+    candidate.vibe.length <= 60;
+}
 
 export default AIInsights;
